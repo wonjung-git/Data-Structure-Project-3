@@ -185,7 +185,7 @@ bool Manager::LOAD(const char* filename)
         input >> s;
         getline(input, line);
         delete graph;
-        graph = new MatrixGraph(0, s);
+        graph = new MatrixGraph(1, s);
         int w;
 
         // input data

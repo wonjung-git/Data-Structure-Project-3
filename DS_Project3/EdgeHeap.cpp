@@ -80,9 +80,15 @@ void EdgeHeap::siftDown(size_t index)
         size_t right = left + 1;
         size_t best = index;
 
-        if (left < n && precedes(heap[left], heap[best])) best = left;
-        if (right < n && precedes(heap[right], heap[best])) best = right;
-        if (best == index) break;
+        if (left >= n) break;
+
+        best = left;
+
+        if (right < n && precedes(heap[right], heap[left]))
+            best = right;
+
+        if (!precedes(heap[best], heap[index]))
+            break;
 
         // swap parent and higher-priority child
         HeapEdge temp = heap[index];
@@ -130,9 +136,15 @@ void KruskalHeap::siftDown(size_t index)
         size_t right = left + 1;
         size_t best = index;
 
-        if (left < n && precedes(heap[left], heap[best])) best = left;
-        if (right < n && precedes(heap[right], heap[best])) best = right;
-        if (best == index) break;
+        if (left >= n) break;
+
+        best = left;
+
+        if (right < n && precedes(heap[right], heap[left]))
+            best = right;
+
+        if (!precedes(heap[best], heap[index]))
+            break;
 
         // swap parent and higher-priority child
         MstEdge temp = heap[index];
