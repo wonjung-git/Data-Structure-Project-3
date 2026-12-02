@@ -30,4 +30,5 @@ public:
     void printErrorCode(int code);
 
     vector<string> split(const string& line, char delim);
+    bool int_right(string test);
 };

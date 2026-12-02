@@ -15,12 +15,16 @@ Manager::~Manager()
 
 void Manager::printSuccess(const string& command, const string& body)
 {
-
+    fout << "=========" << command << "=========" << endl;
+    fout << body << endl;
+    fout << "======================" << endl << endl;
 }
 
 void Manager::printErrorCode(int code)
 {
-
+    fout << "=========ERROR=========" << endl;
+    fout << code << endl;
+    fout << "======================" << endl << endl;
 }
 
 bool Manager::run(const char* commandFile, const char* logFile)
@@ -48,20 +52,50 @@ bool Manager::run(const char* commandFile, const char* logFile)
                     if (args.size() != 0) throw 200;
                     PRINT();
                 }
-                //else if (command == "UPDATE") {
-                //    if (args.size() != 2) throw 300;
-                //    UPDATE(args);
-                //}
-                //else if (command == "SEARCH") {
-                //    SEARCH(args);
-                //}
-                //else if (command == "PRINT") {
-                //    PRINT(args);
-                //}
-                //else if (command == "EXIT") {
-                //    EXIT();
-                //    break;
-                //}
+                else if (command == "BFS") {
+                    if (args.size() != 2) throw 300;
+                    if (!int_right(args[1])) throw 300;
+
+                    mBFS(args[0].c_str()[0], stoi(args[1]));
+                }
+                else if (command == "DFS") {
+                    if (args.size() != 2) throw 400;
+                    if (!int_right(args[1])) throw 400;
+
+                    mDFS(args[0].c_str()[0], stoi(args[1]));
+                }
+                else if (command == "KRUSKAL") {
+                    if (args.size() != 0) throw 500;
+                    mKRUSKAL();
+                }
+                else if (command == "DIJKSTRA") {
+                    if (args.size() != 2) throw 600;
+                    if (!int_right(args[1])) throw 600;
+
+                    mDIJKSTRA(args[0].c_str()[0], stoi(args[1]));
+                }
+                else if (command == "BELLMANFORD") {
+                    if (args.size() != 3) throw 700;
+                    if (!int_right(args[1]) || !int_right(args[2])) throw 700;
+
+                    mBELLMANFORD(args[0].c_str()[0], stoi(args[1]), stoi(args[2]));
+                }
+                else if (command == "FLOYD") {
+                    if (args.size() != 1) throw 800;
+                    mFLOYD(args[0].c_str()[0]);
+                }
+                else if (command == "SORT") {
+                    if (args.size() != 4) throw 900;
+                    if (!int_right(args[1])) throw 900;
+
+                    mSORT(args[0].c_str()[0], stoi(args[1]), args[2].c_str()[0], args[3].c_str()[0]);
+                }
+                else if (command == "EXIT") {
+                    fout << "========EXIT========" << endl;
+                    fout << "Success" << endl;
+                    fout << "===================" << endl << endl;
+                    break;
+                }
                 else {
                     throw 1000;
                 }
@@ -78,6 +112,8 @@ bool Manager::run(const char* commandFile, const char* logFile)
 
     //file close
     fin.close();
+
+    return 1;
 }
 
 bool Manager::LOAD(const char* filename)
@@ -96,16 +132,18 @@ bool Manager::LOAD(const char* filename)
         int s;
         input >> s;
         delete graph;
+        string line;
         graph = new ListGraph(0, s);
+        getline(input, line);
 
         // input data
-        string line;
+        int from = -1;
         while (getline(input, line)) {
             // empty line
             if (line.empty()) continue;
 
             stringstream ss(line);
-            int from, to, w;
+            int to, w;
 
             if (ss >> to) {
                 // two argument -> to & weight
@@ -120,6 +158,7 @@ bool Manager::LOAD(const char* filename)
         }
 
         input.close();
+        printSuccess("LOAD", "Success");
     }
     // Matrix graph LOAD
     else if (string(filename) == string("graph_M.txt")) {
@@ -130,13 +169,14 @@ bool Manager::LOAD(const char* filename)
         char g;
         input >> g;
         if (g != 'M') throw 100;    // not matrix graph
+        string line;
 
         //size
         int s;
         input >> s;
+        getline(input, line);
         delete graph;
         graph = new MatrixGraph(0, s);
-        string line;
         int w;
 
         // input data
@@ -149,9 +189,13 @@ bool Manager::LOAD(const char* filename)
                 if (w != 0) graph->insertEdge(i, j, w);
             }
         }
+
+        printSuccess("LOAD", "Success");
     }
     // file name error
     else throw 100;
+
+    return 1;
 }
 
 bool Manager::PRINT()
@@ -161,41 +205,76 @@ bool Manager::PRINT()
     fout << "=========PRINT=========\n";
     graph->printGraph(&fout);
     fout << "=======================\n\n";
+    return 1;
 }
 
 bool Manager::mBFS(char option, int vertex)
 {
+    // error
+    if (option != 'O' && option != 'X') throw 300; // fail option
+    if (graph == nullptr) throw 300;               // not exist graph
+    if (!graph->validVertex(vertex)) throw 300;    // not valid vertex
 
+    BFS(graph, option, vertex, fout);
+    return 1;
 }
 
 bool Manager::mDFS(char option, int vertex)
 {
+    // error
+    if (option != 'O' && option != 'X') throw 400; // fail option
+    if (graph == nullptr) throw 400;               // not exist graph
+    if (!graph->validVertex(vertex)) throw 400;    // not valid vertex
 
+    DFS(graph, option, vertex, fout);
+    return 1;
 }
 
 bool Manager::mDIJKSTRA(char option, int vertex)
 {
+    // error
+    if (graph == nullptr) throw 600;               // not exist graph
+    if (option != 'O' && option != 'X') throw 600; // fail option
+    if (!graph->validVertex(vertex)) throw 600;    // not valid vertex
 
+    Dijkstra(graph, option, vertex, fout);
+    return 1;
 }
 
 bool Manager::mKRUSKAL()
 {
-
+    if (graph == nullptr) throw 500;        // not exist graph
+    Kruskal(graph, fout);
+    return 1;
 }
 
 bool Manager::mBELLMANFORD(char option, int start, int end)
 {
-
+    if (graph == nullptr) throw 600;
+    Bellmanford(graph, option, start, end, fout);
+    return 1;
 }
 
 bool Manager::mFLOYD(char option)
 {
+    // error
+    if (graph == nullptr) throw 800;
+    if (option != 'O' && option != 'X') throw 800;
 
+    FLOYD(graph, option, fout);
+    return 1;
 }
 
 bool Manager::mSORT(char option, int vertex, char order, char method)
 {
+    if (graph == nullptr) throw 800;               // not exist graph
+    if (option != 'O' && option != 'X') throw 800; // fail option
+    if (order != 'A' && order != 'D') throw 900;   // fail order
+    if (method != 'H' && method != 'M') throw 900; // fail method
+    if (!graph->validVertex(vertex)) throw 800;    // not valid vertex
 
+    SORT(graph, option, vertex, order, method, fout);
+    return 1;
 }
 
 //argument split function
@@ -213,4 +292,14 @@ vector<string> Manager::split(const string& line, char delim) {
     if (!temp.empty()) result.push_back(temp);
 
     return result;
+}
+
+// is this int?
+bool Manager::int_right(string test) {
+    if (test.empty() || test.size() > 9) return false;
+    for (int i = 0; i < test.size(); i++) {
+        if (test[i] < '0' || test[i] > '9') return false;
+    }
+
+    return true;
 }
