@@ -74,8 +74,10 @@ bool Graph::hasNegativeEdge() const
 void printWeightMatrix(const vector<vector<Weight> >& values,
                        ostream& out, bool markInfinity, Weight infinity)
 {
+    // size
     int n = values.size();
 
+    // first row print
     out << "     ";
     for (int i = 0; i < n; i++) out << " [" << i << "]";
     out << endl;

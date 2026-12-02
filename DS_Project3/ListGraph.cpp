@@ -16,8 +16,13 @@ void ListGraph::getAdjacentEdges(int vertex, Adjacent* result) const
 
         Adjacent::const_iterator it = m_List[i].find(vertex);
         if (it != m_List[i].end()) {
-            pair<int, Weight> p(i, it->second);
-            result->insert(p);
+            Adjacent::iterator found = result->find(i);
+
+            if (found == result->end()) {
+                pair<int, Weight> p(i, it->second);
+                result->insert(p);
+            }
+            else if (it->second < found->second) found->second = it->second;
         }
     }
 }

@@ -331,7 +331,7 @@ bool FLOYD(const Graph* graph, char direction, ostream& out)
     }
 
     // all shortest path calculate
-    for (int k = 0; k < n; k++)
+    for (int k = 0; k < n; k++) {
         for (int i = 0; i < n; i++)
             for (int j = 0; j < n; j++) {
                 if (dist[i][k] == INF || dist[k][j] == INF) continue;
@@ -339,10 +339,10 @@ bool FLOYD(const Graph* graph, char direction, ostream& out)
                 if (dist[i][j] > dist[i][k] + dist[k][j])
                     dist[i][j] = dist[i][k] + dist[k][j];
             }
-
-    // negative cycle error
-    for (int i = 0; i < n; i++)
-        if (dist[i][i] < 0) throw 800;
+        // negative cycle error
+        for (int i = 0; i < n; i++)
+            if (dist[i][i] < 0) throw 800;
+    }
 
     //print
     out << "============FLOYD============" << endl;

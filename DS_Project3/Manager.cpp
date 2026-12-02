@@ -54,13 +54,15 @@ bool Manager::run(const char* commandFile, const char* logFile)
                 }
                 else if (command == "BFS") {
                     if (args.size() != 2) throw 300;
-                    if (!int_right(args[1])) throw 300;
+                    if (!int_right(args[1])) throw 300;  // not int -> error
+                    if (args[0].size() != 1) throw 300;  // option must one char
 
                     mBFS(args[0].c_str()[0], stoi(args[1]));
                 }
                 else if (command == "DFS") {
                     if (args.size() != 2) throw 400;
-                    if (!int_right(args[1])) throw 400;
+                    if (!int_right(args[1])) throw 400;  // not int -> error
+                    if (args[0].size() != 1) throw 400;  // option must one char
 
                     mDFS(args[0].c_str()[0], stoi(args[1]));
                 }
@@ -70,23 +72,30 @@ bool Manager::run(const char* commandFile, const char* logFile)
                 }
                 else if (command == "DIJKSTRA") {
                     if (args.size() != 2) throw 600;
-                    if (!int_right(args[1])) throw 600;
+                    if (!int_right(args[1])) throw 600;  // not int -> error
+                    if (args[0].size() != 1) throw 600;  // option must one char
 
                     mDIJKSTRA(args[0].c_str()[0], stoi(args[1]));
                 }
                 else if (command == "BELLMANFORD") {
                     if (args.size() != 3) throw 700;
-                    if (!int_right(args[1]) || !int_right(args[2])) throw 700;
+                    if (!int_right(args[1]) || !int_right(args[2])) throw 700;  // not int -> error
+                    if (args[0].size() != 1) throw 700;  // option must one char
 
                     mBELLMANFORD(args[0].c_str()[0], stoi(args[1]), stoi(args[2]));
                 }
                 else if (command == "FLOYD") {
                     if (args.size() != 1) throw 800;
+                    if (args[0].size() != 1) throw 800;  // option must one char
+
                     mFLOYD(args[0].c_str()[0]);
                 }
                 else if (command == "SORT") {
                     if (args.size() != 4) throw 900;
                     if (!int_right(args[1])) throw 900;
+
+                    // [O/X] [A/D] [H/M] must one char
+                    if (args[0].size() != 1 || args[2].size() != 1 || args[3].size() != 1) throw 900;  
 
                     mSORT(args[0].c_str()[0], stoi(args[1]), args[2].c_str()[0], args[3].c_str()[0]);
                 }
@@ -250,7 +259,7 @@ bool Manager::mKRUSKAL()
 
 bool Manager::mBELLMANFORD(char option, int start, int end)
 {
-    if (graph == nullptr) throw 600;
+    if (graph == nullptr) throw 700;
     Bellmanford(graph, option, start, end, fout);
     return 1;
 }
@@ -267,11 +276,11 @@ bool Manager::mFLOYD(char option)
 
 bool Manager::mSORT(char option, int vertex, char order, char method)
 {
-    if (graph == nullptr) throw 800;               // not exist graph
-    if (option != 'O' && option != 'X') throw 800; // fail option
+    if (graph == nullptr) throw 900;               // not exist graph
+    if (option != 'O' && option != 'X') throw 900; // fail option
     if (order != 'A' && order != 'D') throw 900;   // fail order
     if (method != 'H' && method != 'M') throw 900; // fail method
-    if (!graph->validVertex(vertex)) throw 800;    // not valid vertex
+    if (!graph->validVertex(vertex)) throw 900;    // not valid vertex
 
     SORT(graph, option, vertex, order, method, fout);
     return 1;

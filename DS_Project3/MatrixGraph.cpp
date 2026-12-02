@@ -13,8 +13,15 @@ void MatrixGraph::getAdjacentEdges(int vertex, Adjacent* result) const
 	for (int i = 0; i < m_Size; i++) {
 		if (i == vertex) continue;
 		if (m_Mat[i][vertex] == 0) continue;
-		pair<int, Weight> p(i, m_Mat[i][vertex]);
-		result->insert(p);
+
+		Adjacent::iterator found = result->find(i);
+
+		if (found == result->end()) {
+			pair<int, Weight> p(i, m_Mat[i][vertex]);
+			result->insert(p);
+		}
+		else if (m_Mat[i][vertex] < found->second) found->second = m_Mat[i][vertex];
+		
 	}
 }
 

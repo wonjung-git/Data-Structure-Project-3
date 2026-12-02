@@ -13,6 +13,7 @@ vector<HeapEdge> merge(vector<HeapEdge> left, vector<HeapEdge> right, char order
             left.erase(left.begin());
         }
         else {
+            // merge
             result.push_back(right.front());
             right.erase(right.begin());
         }
